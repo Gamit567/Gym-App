@@ -1,9 +1,11 @@
 package GYM.Backend.Entites;
 
 import GYM.Backend.Enum.MembershipTypeEnum;
+import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
 
+@Entity
 public class Membership {
     @Id
     @GeneratedValue
