@@ -31,4 +31,20 @@ public class UserService {
                 .orElseThrow(() -> new RuntimeException("Customer not found"));
     }
 
+    public User authenticate(String username, String rawPassword) {
+        /**
+         * attempts to find the username
+         * if found it compares both the entered password
+         * and the hashed version
+         * if it passes it returns the account
+         */
+        User newlogin = userRepository.findByUsername(username)
+                .orElseThrow(() -> new RuntimeException("username not found"));
+
+        if (!passwordEncoder.matches(rawPassword, newlogin.getPassword())) {
+            throw new RuntimeException("Invalid password");
+        }
+
+        return newlogin;
+    }
 }
