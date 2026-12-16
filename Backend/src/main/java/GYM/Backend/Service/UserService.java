@@ -47,4 +47,42 @@ public class UserService {
 
         return newlogin;
     }
+
+    /**
+     * random change functions to change items such as age or username or password
+     */
+
+    public User changeName(String name, long id){
+        User user = findUserById(id);
+        user.setName(name);
+        userRepository.save(user);
+        return user;
+    }
+    public User changeSurname(String Surname, long id){
+        User user = findUserById(id);
+        user.setSurname(Surname);
+        userRepository.save(user);
+        return user;
+    }
+    public User changeAge(int age, long id){
+        User user = findUserById(id);
+        user.setAge(age);
+        userRepository.save(user);
+        return user;
+    }
+
+    public User changeUsername(String username, long id){
+        User user = findUserById(id);
+        user.setUsername(username);
+        userRepository.save(user);
+        return user;
+    }
+    public User changePassword(String password, long id){
+        User user = findUserById(id);
+        passwordEncoder.encode(password);
+        userRepository.save(user);
+        return user;
+    }
+
+
 }
