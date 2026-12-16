@@ -3,6 +3,9 @@ package GYM.Backend.Entites;
 import GYM.Backend.Enum.MembershipTypeEnum;
 import jakarta.persistence.*;
 
+import java.time.LocalDate;
+
+
 @Entity
 public class Membership {
     @Id
@@ -13,16 +16,17 @@ public class Membership {
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "user_id", nullable = false)
     private User user;
-    private int Length_days;
-
+    private LocalDate length_days;
+    private LocalDate days_end;
     public Membership() {
     }
 
-    public Membership(long id, MembershipTypeEnum membershipType, User user, int length_days) {
+    public Membership(long id, MembershipTypeEnum membershipType, User user, LocalDate length_days) {
         this.id = id;
         this.membershipType = membershipType;
         this.user = user;
-        Length_days = length_days;
+        this.length_days = length_days;
+        this.days_end = this.length_days.plusDays(30);
     }
 
     public long getId() {
@@ -48,11 +52,11 @@ public class Membership {
     public void setUser(User user) {
         this.user = user;
     }
-    public int getLength_days() {
-        return Length_days;
+    public LocalDate getLength_days() {
+        return length_days;
     }
 
-    public void setLength_days(int length_days) {
-        Length_days = length_days;
+    public void setLength_days(LocalDate Length_days) {
+        this.length_days = Length_days;
     }
 }
