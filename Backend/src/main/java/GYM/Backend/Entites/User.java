@@ -1,4 +1,4 @@
-package GYM.Backend;
+package GYM.Backend.Entites;
 
 
 import jakarta.persistence.GeneratedValue;
