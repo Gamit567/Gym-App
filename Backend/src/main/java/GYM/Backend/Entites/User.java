@@ -12,14 +12,14 @@ public class User {
     private long id;
     private String name;
     private String Surname;
-    private String age;
+    private int age;
     private String username;
     private String password;
 
     public User() {
     }
 
-    public User(String name, String surname, String age, String username, String password) {
+    public User(String name, String surname, int age, String username, String password) {
         this.name = name;
         Surname = surname;
         this.age = age;
@@ -43,7 +43,7 @@ public class User {
         Surname = surname;
     }
 
-    public String getAge() {
+    public int getAge() {
         return age;
     }
 
