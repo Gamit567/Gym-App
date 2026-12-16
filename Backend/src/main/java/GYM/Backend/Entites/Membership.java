@@ -33,6 +33,14 @@ public class Membership {
         return id;
     }
 
+    public LocalDate getDays_end() {
+        return days_end;
+    }
+
+    public void setDays_end(LocalDate days_end) {
+        this.days_end = days_end;
+    }
+
     public void setId(long id) {
         this.id = id;
     }
