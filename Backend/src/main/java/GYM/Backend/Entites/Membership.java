@@ -1,9 +1,7 @@
 package GYM.Backend.Entites;
 
 import GYM.Backend.Enum.MembershipTypeEnum;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 
 @Entity
 public class Membership {
@@ -11,6 +9,9 @@ public class Membership {
     @GeneratedValue
     private long id;
     private MembershipTypeEnum membershipType;
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "user_id", nullable = false)
     private User user;
     private boolean membershipStatus;
     private int Length_days;
