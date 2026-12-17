@@ -85,7 +85,7 @@ public class UserService {
     @Transactional
     public User changePassword(String password, long id){
         User user = findUserById(id);
-        passwordEncoder.encode(password);
+        user.setPassword(passwordEncoder.encode(password));
         userRepository.save(user);
         return user;
     }
