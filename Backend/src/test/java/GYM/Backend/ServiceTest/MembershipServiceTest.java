@@ -5,6 +5,7 @@ import GYM.Backend.Entites.User;
 import GYM.Backend.Enum.MembershipTypeEnum;
 import GYM.Backend.Repositories.MembershipRepository;
 import GYM.Backend.Service.MembershipService;
+import GYM.Backend.Service.UserService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -27,12 +28,13 @@ public class MembershipServiceTest {
     private MembershipRepository membershipRepository;
 
     private MembershipService membershipService;
+    @Mock private UserService userService;
     private User user;
     private Membership membership;
 
     @BeforeEach
     public void setup() {
-        membershipService = new MembershipService(membershipRepository);
+        membershipService = new MembershipService(membershipRepository,userService);
         user = new User("John", "Doe", 25, "jdoe", "hashed");
 
         membership = new Membership();
@@ -54,8 +56,8 @@ public class MembershipServiceTest {
     public void createMembershipTest() {
         when(membershipRepository.save(any(Membership.class)))
                 .thenAnswer(inv -> inv.getArgument(0));
-
-        Membership result = membershipService.createMembership(user);
+        when(userService.findUserById(1L)).thenReturn(user);
+        Membership result = membershipService.createMembership(1L);
 
         assertSame(user, result.getUser());
 

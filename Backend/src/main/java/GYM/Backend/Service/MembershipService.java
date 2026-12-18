@@ -4,6 +4,7 @@ import GYM.Backend.Entites.Membership;
 import GYM.Backend.Entites.User;
 import GYM.Backend.Enum.MembershipTypeEnum;
 import GYM.Backend.Repositories.MembershipRepository;
+import GYM.Backend.Repositories.UserRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -12,12 +13,15 @@ import java.time.LocalDate;
 @Service
 public class MembershipService {
     private final MembershipRepository membershipRepository;
+    private final UserService userService;
 
-    public MembershipService(MembershipRepository membershipRepository) {
+    public MembershipService(MembershipRepository membershipRepository, UserService userService) {
         this.membershipRepository = membershipRepository;
+        this.userService = userService;
     }
     @Transactional
-    public Membership createMembership(User user){
+    public Membership createMembership(Long user_id){
+        User user = userService.findUserById(user_id);
         Membership membership = new Membership();
         membership.setUser(user);
         membershipRepository.save(membership);
