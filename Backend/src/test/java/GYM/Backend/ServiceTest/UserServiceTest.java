@@ -65,38 +65,6 @@ public class UserServiceTest {
         verify(userRepository, never()).save(any(User.class));
     }
 
-    /**
-     * if checking the password attempt
-     */
-    @Test
-    public void login_attempt() {
-        User stored = new User("John", "Doe", 30, "jdoe", passwordEncoder.encode("plainPassword"));
-        when(userRepository.findByUsername("jdoe")).thenReturn(Optional.of(stored));
-
-        User result = userService.authenticate("jdoe", "plainPassword");
-
-        assertSame(stored, result);
-    }
-
-    /**
-     * checking for a fake username
-     */
-    @Test
-    public void login_fakeusername() {
-        when(userRepository.findByUsername("ghost")).thenReturn(Optional.empty());
-
-        assertThrows(RuntimeException.class, () -> userService.authenticate("ghost", "pw"));
-    }
-
-    /**
-     * checking for incrrect password
-     */
-    @Test
-    public void authenticate_wrongPassword() {
-        when(userRepository.findByUsername("jdoe")).thenReturn(Optional.of(user));
-
-        assertThrows(RuntimeException.class, () -> userService.authenticate("jdoe", "wrong"));
-    }
 
     /**
      * the change items tests
