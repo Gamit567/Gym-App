@@ -28,13 +28,17 @@ public class UserService {
 
 
     }
-
+    @Transactional
     public User findUserById(Long id){
         return userRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Customer not found"));
     }
 
-
+    @Transactional(readOnly = true)
+    public User findByUsername(String username) {
+        return userRepository.findByUsername(username)
+                .orElseThrow(() -> new RuntimeException("User not found"));
+    }
     /**
      * random change functions to change items such as age or username or password
      */

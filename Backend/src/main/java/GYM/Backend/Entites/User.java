@@ -14,6 +14,11 @@ public class User {
     private String Surname;
     private int age;
     private String username;
+
+    public void setId(long id) {
+        this.id = id;
+    }
+
     private String password;
 
     public long getId() {
