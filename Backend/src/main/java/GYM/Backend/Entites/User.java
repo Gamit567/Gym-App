@@ -11,7 +11,7 @@ public class User {
     @GeneratedValue
     private long id;
     private String name;
-    private String Surname;
+    private String surname;
     private int age;
     private String username;
 
@@ -30,7 +30,7 @@ public class User {
 
     public User(String name, String surname, int age, String username, String password) {
         this.name = name;
-        Surname = surname;
+        this.surname = surname;
         this.age = age;
         this.username = username;
         this.password = password;
@@ -45,11 +45,11 @@ public class User {
     }
 
     public String getSurname() {
-        return Surname;
+        return this.surname;
     }
 
     public void setSurname(String surname) {
-        Surname = surname;
+        this.surname = surname;
     }
 
     public int getAge() {
