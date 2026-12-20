@@ -6,8 +6,17 @@ function Home() {
 
     return (
         <div>
-            <h1>WELCOME TO LOCAL GYM</h1>
-
+            <h1>WELCOME TO MY  LOCAL GYM WEBSITE</h1>
+            <div className='credentials'>
+                <div>
+                    <label htmlFor="username: "> username: </label>
+                    <input type="text" id = "username" name="username" />
+                </div>
+                <div>
+                    <label htmlFor="password: ">password: </label>
+                    <input type="text"  id="password" name="password" />
+                </div>
+            </div>
             <div className="login">
                 <button>login</button>
 
@@ -15,6 +24,10 @@ function Home() {
             <div className="signup">
 
                 <button>sign up</button>
+            </div>
+            <div className="forgot">
+
+                <button>Forgot Password</button>
             </div>
 
 

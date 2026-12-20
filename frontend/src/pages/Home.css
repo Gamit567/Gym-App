@@ -39,6 +39,68 @@ h1 {
     background-color: #25833f;
 }
 
+.credentials {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 320px;
+    margin: 24px auto;
+}
+
+.credentials div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.credentials label {
+    font-weight: 600;
+    font-size: 14px;
+    color: #333;
+}
+
+.credentials input {
+    font: inherit;
+    font-size: 16px;
+    padding: 8px 12px;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.credentials input:focus {
+    border-color: #2e9e4f;
+}
+
+.credentials button {
+    font: inherit;
+    font-size: 18px;
+    font-weight: 600;
+    padding: 10px 24px;
+    cursor: pointer;
+    background-color: #2e9e4f;
+    color: white;
+    border: none;
+    border-radius: 8px;
+}
+.forgot{
+    display: flex;
+    justify-content: center;
+    margin-top: 24px;
+}
+.forgot button {
+    background-color: Transparent;
+    background-repeat:no-repeat;
+    border: none;
+    cursor:pointer;
+    overflow: hidden;
+    color: #1558b0;
+    text-decoration: underline;
+    font-size: 18px;
+    font-weight: 600;
+}
+
 .text {
     display: flex;
     flex-direction: column;
