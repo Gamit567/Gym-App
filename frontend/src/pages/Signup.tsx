@@ -4,6 +4,9 @@ import "./Signup.css"
 import axios from "axios";
 function Signup(){
     const navigate = useNavigate();
+    /**
+     * this is a state variable used to save the data from the inputs
+     */
     const [formData, setFormData] = useState({
         name: '',
         surname: '',
@@ -12,12 +15,22 @@ function Signup(){
         password: '',
     });
     const [error, setError] = useState("");
-
+    /**
+     * this function captures the inputs from the input boxes and saves it to the state
+     * @param e
+     */
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const { name, value } = e.target;
         setFormData((prev) => ({ ...prev, [name]: value }));
     };
-
+    /**
+     * when the create account button is clicked this function runs.
+     * 1. it validation checks the inputs to make sure the inputs are not malformed
+     * 2. it then attempts to connect to the backend
+     * 3. if successfull it runs the user controller to save the account
+     * 4. it should wire the user back to the home page
+     * 5. if it fails it should show the error from the controllers username already taken.
+     */
     const handleSave = async () =>{
         if ( !formData.name|| !formData.surname || !formData.age || !formData.username || !formData.password) {
             setError("please enter all the details")
