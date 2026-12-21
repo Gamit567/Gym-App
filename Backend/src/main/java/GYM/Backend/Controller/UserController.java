@@ -29,14 +29,14 @@ public class UserController {
     }
 
     @PostMapping("/createuser")
-    public ResponseEntity<User> createUser(@RequestBody Map<String, String> params){
+    public ResponseEntity<UserResponse> createUser(@RequestBody Map<String, String> params){
         String name = String.valueOf(params.get("name"));
         int age = Integer.valueOf(params.get("age"));
         String surname = String.valueOf(params.get("surname"));
         String username = String.valueOf(params.get("username"));
         String password = String.valueOf(params.get("password"));
         User user = userService.sign_up(name, surname, age, username, password);
-        return ResponseEntity.ok(user);
+        return ResponseEntity.ok( new UserResponse(user));
     }
 
     @PostMapping("/login")

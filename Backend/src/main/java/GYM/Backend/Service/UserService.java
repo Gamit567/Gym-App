@@ -1,6 +1,7 @@
 package GYM.Backend.Service;
 
 import GYM.Backend.Entites.User;
+import GYM.Backend.Exceptions.UsernameTakenException;
 import GYM.Backend.Repositories.UserRepository;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -20,7 +21,7 @@ public class UserService {
          * encrypting password before saving
          */
         if (userRepository.findByUsername(username).isPresent()){
-            throw new RuntimeException(("username already exists"));
+            throw new UsernameTakenException("Username already exists");
         }
 
         User user = new User(name, surname, age, username, passwordEncoder.encode(password));
