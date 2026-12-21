@@ -1,0 +1,28 @@
+.login,
+.return {
+    display: flex;
+    justify-content: center;
+    margin-top: 24px;
+}
+
+.login button,
+.return button {
+    font: inherit;
+    font-size: 20px;
+    font-weight: 600;
+    padding: 18px 28px;
+    width: 320px;
+    max-width: 100%;
+    cursor: pointer;
+
+    background-color: #2e9e4f;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    transition: background-color 0.2s;
+}
+
+.login button:hover,
+.return button:hover {
+    background-color: #25833f;
+}
