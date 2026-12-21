@@ -23,7 +23,7 @@ function Home() {
             </div>
             <div className="signup">
 
-                <button>sign up</button>
+                <button  onClick={() => navigate("/signup")}>sign up </button>
             </div>
             <div className="forgot">
 
