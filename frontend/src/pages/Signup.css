@@ -1,0 +1,58 @@
+.Create,
+.Return {
+    display: flex;
+    justify-content: center;
+    margin-top: 24px;
+}
+
+
+.Create Button,
+.Return Button{
+    font: inherit;
+    font-size: 20px;
+    font-weight: 600;
+    padding: 18px 28px;
+    width: 320px;
+    max-width: 100%;
+    cursor: pointer;
+
+    background-color: #2e9e4f;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    transition: background-color 0.2s;
+}
+
+credentials {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 320px;
+    margin: 24px auto;
+}
+
+.credentials div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.credentials label {
+    font-weight: 600;
+    font-size: 14px;
+    color: #333;
+}
+
+.credentials input {
+    font: inherit;
+    font-size: 16px;
+    padding: 8px 12px;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.credentials input:focus {
+    border-color: #2e9e4f;
+}
