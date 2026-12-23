@@ -1,7 +1,10 @@
 package GYM.Backend.Service;
 
+import GYM.Backend.Entites.Membership;
 import GYM.Backend.Entites.User;
+import GYM.Backend.Enum.MembershipTypeEnum;
 import GYM.Backend.Exceptions.UsernameTakenException;
+import GYM.Backend.Repositories.MembershipRepository;
 import GYM.Backend.Repositories.UserRepository;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -10,10 +13,12 @@ import org.springframework.transaction.annotation.Transactional;
 @Service
 public class UserService {
     private final UserRepository userRepository;
-    private final PasswordEncoder passwordEncoder;
-    public UserService(UserRepository userRepository, PasswordEncoder passwordEncoder) {
+    private final PasswordEncoder passwordEncoder;#
+    private final MembershipRepository membershipRepository;
+    public UserService(UserRepository userRepository, PasswordEncoder passwordEncoder, MembershipRepository membershipRepository) {
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
+        this.membershipRepository = membershipRepository;
     }
 
     public User sign_up(String name,String surname, int age, String username,String password){
@@ -23,8 +28,11 @@ public class UserService {
         if (userRepository.findByUsername(username).isPresent()){
             throw new UsernameTakenException("Username already exists");
         }
-
         User user = new User(name, surname, age, username, passwordEncoder.encode(password));
+        Membership membership = new Membership();
+        membership.setUser(user);
+        membership.setMembershipType(MembershipTypeEnum.none);
+        membershipRepository.save(membership);
         return userRepository.save(user);
 
 

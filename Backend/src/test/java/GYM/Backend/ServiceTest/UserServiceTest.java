@@ -1,6 +1,8 @@
 package GYM.Backend.ServiceTest;
 
+import GYM.Backend.Entites.Membership;
 import GYM.Backend.Entites.User;
+import GYM.Backend.Repositories.MembershipRepository;
 import GYM.Backend.Repositories.UserRepository;
 import GYM.Backend.Service.UserService;
 import org.junit.jupiter.api.BeforeEach;
@@ -21,6 +23,7 @@ import static org.mockito.Mockito.*;
 @ExtendWith(MockitoExtension.class)
 public class UserServiceTest {
     @Mock private UserRepository userRepository;
+    @Mock private MembershipRepository membershipRepository;
     private PasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
     private UserService userService;
     private User user;
@@ -29,7 +32,7 @@ public class UserServiceTest {
 
     @BeforeEach
     public void setup(){
-        userService = new UserService(userRepository,passwordEncoder);
+        userService = new UserService(userRepository,passwordEncoder,membershipRepository);
         user = new User();
         user.setName("love");
     }
