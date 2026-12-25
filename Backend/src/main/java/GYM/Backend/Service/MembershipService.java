@@ -3,8 +3,8 @@ package GYM.Backend.Service;
 import GYM.Backend.Entites.Membership;
 import GYM.Backend.Entites.User;
 import GYM.Backend.Enum.MembershipTypeEnum;
+import GYM.Backend.Exceptions.MembershipNotFoundException;
 import GYM.Backend.Repositories.MembershipRepository;
-import GYM.Backend.Repositories.UserRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -50,5 +50,10 @@ public class MembershipService {
         membership.setMembershipType(type);
         membershipRepository.save(membership);
         return membership;
+    }
+    @Transactional(readOnly = true)
+    public Membership findByUserId(Long user_id) {
+        return membershipRepository.findByUserId(user_id)
+                .orElseThrow(() -> new MembershipNotFoundException("membership not found"));
     }
 }

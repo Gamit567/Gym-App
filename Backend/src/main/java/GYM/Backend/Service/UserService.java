@@ -13,7 +13,7 @@ import org.springframework.transaction.annotation.Transactional;
 @Service
 public class UserService {
     private final UserRepository userRepository;
-    private final PasswordEncoder passwordEncoder;#
+    private final PasswordEncoder passwordEncoder;
     private final MembershipRepository membershipRepository;
     public UserService(UserRepository userRepository, PasswordEncoder passwordEncoder, MembershipRepository membershipRepository) {
         this.userRepository = userRepository;
