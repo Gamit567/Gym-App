@@ -12,9 +12,12 @@ import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
+import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.Map;
 import tools.jackson.databind.ObjectMapper;
+
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -76,5 +79,17 @@ public class MembershipControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.membershipType").value("standard"));
     }
+    @Test
+    public void findByUser_returnsMembership() throws Exception {
+        membership.setMembershipType(MembershipTypeEnum.standard);
+        membership.setLength_days(LocalDate.of(2026, 12, 1));
+        membership.setDays_end(LocalDate.of(2026, 12, 31));
+        when(membershipService.findByUserId(1L)).thenReturn(membership);
 
+        mockMvc.perform(get("/membership/byuser/1")
+                        .accept(MediaType.APPLICATION_JSON))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.membershipType").value("standard"));
+        verify(membershipService).findByUserId(1L);
+    }
 }

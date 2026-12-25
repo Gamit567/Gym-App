@@ -3,10 +3,8 @@ package GYM.Backend.Controller;
 import java.util.Map;
 
 import GYM.Backend.Entites.Membership;
-import GYM.Backend.Entites.User;
 import GYM.Backend.Enum.MembershipTypeEnum;
 import GYM.Backend.Service.MembershipService;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -42,6 +40,11 @@ public class MembershipController {
         Membership membership =   membershipService.changetype(id, type);
         return ResponseEntity.ok(membership);
 
+    }
+    @GetMapping("/byuser/{user_id}")
+    public ResponseEntity<Membership> findByUser(@PathVariable Long user_id) {
+        Membership membership = membershipService.findByUserId(user_id);
+        return ResponseEntity.ok(membership);
     }
 
 
