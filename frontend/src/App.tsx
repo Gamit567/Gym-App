@@ -4,6 +4,7 @@ import Home from './pages/Home.tsx'
 import Signup from './pages/Signup.tsx'
 import Login from './pages/Login.tsx'
 import Dashboard from "./pages/Dashboard.tsx";
+import Change from "./pages/change.tsx";
 
 
 function App() {
@@ -15,6 +16,7 @@ function App() {
             <Route path="/signup" element={<Signup/>} />
             <Route path="/login" element={<Login/>} />
             <Route path = "/dashboard"  element={<Dashboard/>} />
+            <Route path = "/changemembership"  element={<Change/>} />
         </Routes>
       </BrowserRouter>
   );
