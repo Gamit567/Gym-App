@@ -104,5 +104,9 @@ public class UserController {
         return ResponseEntity.ok(new UserResponse(user));
 
     }
+    @GetMapping("/{id}")
+    public ResponseEntity<UserResponse> getUser(@PathVariable Long id) {
+        return ResponseEntity.ok(new UserResponse(userService.findUserById(id)));
+    }
 
 }

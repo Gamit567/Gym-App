@@ -29,11 +29,12 @@ public class UserService {
             throw new UsernameTakenException("Username already exists");
         }
         User user = new User(name, surname, age, username, passwordEncoder.encode(password));
+        User savedUser = userRepository.save(user);
         Membership membership = new Membership();
         membership.setUser(user);
         membership.setMembershipType(MembershipTypeEnum.none);
         membershipRepository.save(membership);
-        return userRepository.save(user);
+        return savedUser;
 
 
     }
