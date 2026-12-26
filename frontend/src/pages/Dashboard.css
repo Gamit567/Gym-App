@@ -1,0 +1,56 @@
+body {
+    margin: 0;
+    padding: 40px 20px;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+h1 {
+    text-align: center;
+    margin: 20px 0 50px;
+    letter-spacing: 1px;
+}
+.name {
+    padding: 35px;
+    border-radius: 15px;
+    font-size: 28px;
+    font-weight: 700;
+    margin: 25px auto;
+    max-width: 900px;
+
+}
+
+.membership {
+    background: #ffffff;
+    color: #333;
+    padding: 30px;
+    border-radius: 15px;
+    max-width: 900px;
+    margin: 20px auto;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    font-size: 17px;
+    line-height: 2.2;
+    border: 1px solid #eeeeee;
+}
+.login,
+.return {
+    display: flex;
+    justify-content: center;
+    margin-top: 24px;
+}
+
+.login button,
+.return button {
+    font: inherit;
+    font-size: 20px;
+    font-weight: 600;
+    padding: 18px 28px;
+    width: 320px;
+    max-width: 100%;
+    cursor: pointer;
+
+    background-color: #2e9e4f;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    transition: background-color 0.2s;
+}

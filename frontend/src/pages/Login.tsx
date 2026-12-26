@@ -36,9 +36,14 @@ function Login() {
          * it also adds the user id to the local storage to be used in future pages
          */
         try {
-            const response = await axios.post("http://localhost:8080/user/login", formData);
-            localStorage.setItem("id",response.data.id)
-            navigate("/");
+            const response = await axios.post(
+                "http://localhost:8080/user/login",
+                formData,
+                { withCredentials: true }
+            );
+            localStorage.setItem("id", String(response.data.id));
+            navigate("/dashboard");
+            navigate("/dashboard");
         } catch (err) {
             if (axios.isAxiosError(err)) {
                 setError(err.response?.data?.message || "LOGIN failed.")
