@@ -12,7 +12,7 @@ import java.util.List;
 
 @Service
 public class ClassesService {
-    private ClassesRepository classesRepository;
+    private final ClassesRepository classesRepository;
 
     public ClassesService(ClassesRepository classesRepository) {
         this.classesRepository = classesRepository;
