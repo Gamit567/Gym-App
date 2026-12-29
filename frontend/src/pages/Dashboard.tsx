@@ -29,7 +29,7 @@ function Dashboard() {
     const [classData, setClassData] = useState<GymClass[]>([]);
 
     const [error, setError] = useState("");
-
+    const [showClasses, setShowClasses] = useState(false);
 
 
     useEffect(() => {
@@ -75,31 +75,15 @@ function Dashboard() {
                 date ended: {MembershipData.days_end ?? "No Membership Active"}
             </div>
             <div className = 'bookings'>
-                classes booked:
-
+                <button>
+                    classes booked:
+                </button>
             </div>
             <div className="bookings">
-                <div className="bookings">
-                    <h2>Classes available:</h2>
 
-                    {classData.length === 0 ? (
-                        <p>No classes available.</p>
-                    ) : (
-                        classData.map((item) => (
-                            <div key={item.id}>
-                                <h3>{item.name}</h3>
-
-                                <p>Capacity: {item.capacity}</p>
-
-                                <p>Start date: {item.start_date}</p>
-
-                                <p>
-                                    Status: {item.finished ? "Finished" : "Available"}
-                                </p>
-                            </div>
-                        ))
-                    )}
-                </div>
+                <button onClick={() => setShowClasses(true)}>
+                    Classes Available
+                </button>
             </div>
 
 
@@ -113,8 +97,45 @@ function Dashboard() {
                 <button onClick={() => navigate("/")}> return</button>
 
             </div>
+            {showClasses && (
+                <div className="modal-background" onClick={() => setShowClasses(false)}>
 
+                    <div className="modal-window" onClick={(e) => e.stopPropagation()}>
+
+                        <button
+                            className="modal-close"
+                            onClick={() => setShowClasses(false)}
+                        >
+                            &times;
+                        </button>
+
+                        <h2>Available Classes</h2>
+
+                        {classData
+                            .filter(item => !item.finished)
+                            .map(item => (
+                                <div className="modal-class" key={item.id}>
+
+                                    <h3>{item.name}</h3>
+
+                                    <p>Capacity: {item.capacity}</p>
+
+                                    <p>Start date: {item.start_date}</p>
+
+                                    <button onClick={() => {
+                                        console.log("Book class:", item.id);
+                                    }}>
+                                        Book
+                                    </button>
+
+                                </div>
+                            ))}
+
+                    </div>
+                </div>
+            )}
         </div>
+
     );
 
 }
