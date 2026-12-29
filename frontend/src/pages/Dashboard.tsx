@@ -11,6 +11,12 @@ function Dashboard() {
         start_date: string;
         finished: boolean | null;
     }
+    interface booked {
+        id: number,
+        User: string,
+        classBooked: GymClass,
+        active: boolean | null;
+    }
     const navigate = useNavigate();
     const [formData, setFormData] = useState({
         name: '',
@@ -27,10 +33,44 @@ function Dashboard() {
 
     });
     const [classData, setClassData] = useState<GymClass[]>([]);
-
+    const [bookingData, setBookingData] = useState<booked[]>([]);
+    const [showBookings, setShowBookings] = useState(false);
     const [error, setError] = useState("");
     const [showClasses, setShowClasses] = useState(false);
+    const loadBookings = async () => {
+        try {
+            const res = await axios.get(
+                "http://localhost:8080/booking/all",
+                { withCredentials: true });
+            setBookingData(res.data);
+        } catch (err) {
+            console.error("Failed to load bookings:", err);
+        }
+    };
+    const handleSave = async (classId: number) => {
+        const userId = localStorage.getItem("id");
 
+        try {
+            const response = await axios.post(
+                "http://localhost:8080/booking/create",
+                {
+                    user_id: Number(userId),
+                    class_id: classId
+                },
+                { withCredentials: true }
+            );
+
+            alert("Booking successful!");
+            await loadBookings();
+        } catch (err) {
+            if (axios.isAxiosError(err) && err.response?.status === 409) {
+                alert("You've already booked this class.");
+            } else {
+                console.error("Booking error:", err);
+                alert("Booking failed.");
+            }
+        }
+    };
 
     useEffect(() => {
         const load = async () => {
@@ -54,6 +94,11 @@ function Dashboard() {
                     `http://localhost:8080/classes/all`,
                     { withCredentials: true });
                 setClassData(classes.data);
+                const bookings = await axios.get(
+                    `http://localhost:8080/booking/all`,
+                    { withCredentials: true });
+                setBookingData(bookings.data);
+
             } catch (err) {
                 setError("Failed to load customer data.");
             }
@@ -75,8 +120,8 @@ function Dashboard() {
                 date ended: {MembershipData.days_end ?? "No Membership Active"}
             </div>
             <div className = 'bookings'>
-                <button>
-                    classes booked:
+                <button onClick={() => setShowBookings(true)}>
+                    Classes Booked
                 </button>
             </div>
             <div className="bookings">
@@ -97,6 +142,39 @@ function Dashboard() {
                 <button onClick={() => navigate("/")}> return</button>
 
             </div>
+            {showBookings && (
+                <div className="modal-background" onClick={() => setShowBookings(false)}>
+
+                    <div className="modal-window" onClick={(e) => e.stopPropagation()}>
+
+                        <button
+                            className="modal-close"
+                            onClick={() => setShowBookings(false)}
+                        >
+                            &times;
+                        </button>
+
+                        <h2>Available Classes</h2>
+
+                        {bookingData
+
+                            .map(item => (
+                                <div className="modal-class" key={item.id}>
+
+                                    <h3>{item.active}</h3>
+
+                                    <p>Class: {item.classBooked?.name}</p>
+                                    <p>Start date: {item.classBooked?.start_date}</p>
+
+
+
+
+                                </div>
+                            ))}
+
+                    </div>
+                </div>
+            )}
             {showClasses && (
                 <div className="modal-background" onClick={() => setShowClasses(false)}>
 
@@ -122,11 +200,7 @@ function Dashboard() {
 
                                     <p>Start date: {item.start_date}</p>
 
-                                    <button onClick={() => {
-                                        console.log("Book class:", item.id);
-                                    }}>
-                                        Book
-                                    </button>
+                                    <button onClick={() => handleSave(item.id)}>Book</button>
 
                                 </div>
                             ))}

@@ -18,21 +18,21 @@ public class BookingController {
     public BookingController(BookingService bookingService) {
         this.bookingService = bookingService;
     }
-    @GetMapping
+    @GetMapping("/all")
     public ResponseEntity<List<Booking>> findAll() {
         List<Booking> bookings = bookingService.findAll().stream()
                 .toList();
         return ResponseEntity.ok(bookings);
     }
 
-    @PostMapping
+    @PostMapping("/create")
     public ResponseEntity<Booking> create(@RequestBody BookingController.CreateBookingRequest request) {
-        var created = bookingService.create_booking(request.user_id(),request.class_id());
+        var created = bookingService.create_booking(request.class_id(),request.user_id());
         return ResponseEntity.status(HttpStatus.CREATED).body((created));
     }
 
     @PutMapping("/{id}/cancel")
     public ResponseEntity<Booking> cancel(@PathVariable long user_id,@PathVariable long class_id) {
-        return ResponseEntity.ok(bookingService.cancel_booking(user_id, class_id));
+        return ResponseEntity.ok(bookingService.cancel_booking( class_id,user_id));
     }
 }
