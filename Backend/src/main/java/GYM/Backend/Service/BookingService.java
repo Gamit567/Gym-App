@@ -40,6 +40,7 @@ public class BookingService {
     public Booking cancel_booking(Long user_id,Long class_id){
         Booking booking = bookingRepository.findByUserIdAndClassBookedId(user_id,class_id).orElseThrow(() -> new BookingNotFound("no booking found"));
         booking.setActive(false);
+        return booking;
 
     }
     @Transactional(readOnly = true)

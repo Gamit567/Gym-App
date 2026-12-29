@@ -22,7 +22,7 @@ public class ClassesController {
 
     public record CreateClassRequest(String name, Date start, int capacity) {}
 
-    @GetMapping
+    @GetMapping("/all")
     public ResponseEntity<List<Classes>> findAll() {
         List<Classes> classes = classesService.findAll().stream()
                 .toList();
